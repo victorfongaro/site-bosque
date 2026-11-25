@@ -1,15 +1,42 @@
-import { TreePine } from 'lucide-react';
+import { TreePine, Leaf, Flower2, Apple } from 'lucide-react';
 
-
-function About () {
-    return (
-        <div className='bg-green-800'>
-            <TreePine className='text-green-500'/>
-            <div className='text-green-500'>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum facilisis purus non ante imperdiet, ac finibus sapien ornare. Sed tempor neque nunc, quis mattis est euismod at. Proin elementum ipsum ut ligula aliquet fermentum. Aliquam id blandit risus. Morbi ac aliquet lectus. Nullam et sagittis lacus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Quisque velit massa, consequat in eros id, sodales consectetur velit. Phasellus at posuere velit. 
-            </div>
-        </div>
-    )
+interface AboutProps {
+  tipo: string;
+  texto: string;
+  imagem: string;
 }
 
-export default About
+function About({ tipo, texto, imagem }: AboutProps) {
+  const renderIcone = () => {
+    switch (tipo) {
+      case 'folha':
+        return <Leaf className="text-green-400 w-6 h-6" />;
+      case 'flor':
+        return <Flower2 className="text-green-400 w-6 h-6" />;
+      case 'fruto':
+        return <Apple className="text-green-400 w-6 h-6" />;
+      default:
+        return <TreePine className="text-green-400 w-6 h-6" />;
+    }
+  };
+
+  return (
+    <div className="bg-green-800 max-w-4xl w-full mx-auto px-6 py-2 rounded-2xl flex items-center justify-between gap-6">
+      <div className="bg-green-900/60 w-12 h-12 rounded-xl flex items-center justify-center border border-green-600/30 shrink-0">
+        {renderIcone()}
+      </div>
+
+      <p className="text-green-100 leading-relaxed flex-1">
+        {texto}
+      </p>
+
+      <img
+        src={imagem}
+        alt={tipo}
+        className="w-64 h-64 -my-12 rounded-full object-cover shadow-xl shrink-0"
+      />
+    </div>
+  );
+}
+
+export default About;
