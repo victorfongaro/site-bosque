@@ -1,4 +1,4 @@
-import { TreePine, Leaf, Flower2, Apple } from 'lucide-react';
+import { TreePine, Leaf, Flower2, Apple } from 'lucide-react'; //Lebrar de ponhar icone de semente
 
 interface AboutProps {
   tipo: string;
@@ -6,7 +6,7 @@ interface AboutProps {
   imagem: string;
 }
 
-function About({ tipo, texto, imagem }: AboutProps) {
+function Card({ tipo, texto, imagem }: AboutProps) {
   const renderIcone = () => {
     switch (tipo) {
       case 'folha':
@@ -39,4 +39,4 @@ function About({ tipo, texto, imagem }: AboutProps) {
   );
 }
 
-export default About;
+export default Card;
